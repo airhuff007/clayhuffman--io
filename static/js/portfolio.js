@@ -117,11 +117,11 @@
       if (card.getAttribute('data-poster')) v.poster = card.getAttribute('data-poster');
       v.src = src;
       media.appendChild(v);
-    } else if (type === 'youtube') {
+    } else if (type === 'youtube' || type === 'youtube-playlist') {
       var wrap = document.createElement('div');
       wrap.className = 'pf-yt';
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(src) + '?autoplay=1&rel=0';
+      f.src = type === 'youtube-playlist' ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(src) + '&rel=0' : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(src) + '?autoplay=1&rel=0';
       f.title = card.getAttribute('data-title') || 'YouTube video';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.referrerPolicy = 'strict-origin-when-cross-origin';
